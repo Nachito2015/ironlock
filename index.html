@@ -7,7 +7,7 @@
     <meta name="description" content="IronLock Vault is a 100% offline digital vault and endpoint security suite for Windows. Zero cloud, zero telemetry, one-time payment.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="IronLock Vault: 100% Offline Digital Vault & Endpoint Security">
-    <meta property="og:description" content="100% offline digital vault, USB DLP sentinel, and system optimizer for Windows 10 & 11. Complete privacy with zero internet connections.">
+    <meta property="og:description" content="100% offline digital vault, USB DLP sentinel, system optimizer, and offline AI stem separator for Windows 10 & 11.">
     <meta property="og:image" content="IronLock_Vault_Pro_Box.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="Logo.png" type="image/png">
@@ -256,7 +256,7 @@
         .nav__menu-links {
             display: flex;
             align-items: center;
-            gap: 24px;
+            gap: 20px;
             list-style: none;
         }
 
@@ -601,6 +601,59 @@
             border-bottom: 1px solid var(--border-subtle);
         }
 
+        /* Stems Pro Showcase */
+        .section-stems {
+            background: var(--p-bg);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .stems-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(90, 185, 252, 0.1);
+            border: 1px solid rgba(90, 185, 252, 0.32);
+            color: var(--p-accent);
+            padding: 5px 14px; border-radius: var(--radius-pill);
+            font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+            text-transform: uppercase; margin-bottom: 20px;
+        }
+
+        .stems-video-card {
+            background: #111520;
+            border: 1px solid rgba(90, 185, 252, 0.28);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .stems-video-card video {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            display: block;
+            background: #000;
+        }
+
+        .stems-meta-box {
+            background: linear-gradient(145deg, rgba(19, 24, 36, 0.85), rgba(10, 13, 20, 0.95));
+            border: 1px solid rgba(90, 185, 252, 0.2);
+            border-radius: var(--radius-md);
+            padding: 20px 22px;
+        }
+
+        .stems-meta-title {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--p-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 8px;
+        }
+
+        .stems-meta-copy {
+            font-size: 14px;
+            color: var(--p-muted);
+            line-height: 1.55;
+        }
+
         .optimizer-split {
             display: grid;
             grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -707,8 +760,8 @@
 
         .pricing-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 28px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 24px;
             align-items: stretch;
         }
 
@@ -716,7 +769,7 @@
             background: var(--p-surface);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-lg);
-            padding: 36px 28px;
+            padding: 32px 24px;
             display: flex; flex-direction: column; justify-content: space-between;
             position: relative;
             transition: all 0.25s var(--ease-out);
@@ -739,18 +792,19 @@
         }
 
         .plan-header { margin-bottom: 24px; }
-        .plan-name { font-size: 22px; font-weight: 700; margin: 0 0 6px 0; color: #fff; }
-        .plan-name .edition-tag { font-size: 14px; font-weight: 600; color: var(--p-accent); }
+        .plan-name { font-size: 21px; font-weight: 700; margin: 0 0 6px 0; color: #fff; }
+        .plan-name .edition-tag { font-size: 13px; font-weight: 600; color: var(--p-accent); }
         .plan-name .edition-pro-tag { color: var(--brand-gold); }
         .plan-name .edition-opt-tag { color: var(--brand-emerald); }
+        .plan-name .edition-stems-tag { color: var(--p-accent); }
 
-        .plan-target { font-size: 14px; color: var(--p-muted); margin: 0; min-height: 44px; line-height: 1.5; }
+        .plan-target { font-size: 14px; color: var(--p-muted); margin: 0; min-height: 48px; line-height: 1.5; }
 
         .plan-price-row {
             margin: 20px 0 28px 0; padding-bottom: 24px; border-bottom: 1px solid var(--border-subtle);
         }
 
-        .plan-price { font-size: 40px; font-weight: 800; color: #fff; font-family: var(--font-mono); letter-spacing: -0.04em; }
+        .plan-price { font-size: 36px; font-weight: 800; color: #fff; font-family: var(--font-mono); letter-spacing: -0.04em; }
         .plan-period { font-size: 13px; color: var(--p-muted); display: block; margin-top: 4px; }
 
         .plan-features-list { list-style: none; padding: 0; margin: 0 0 32px 0; display: grid; gap: 12px; flex-grow: 1; }
@@ -773,8 +827,8 @@
         .btn-payhip-opt { background: var(--brand-emerald); color: #0a0d14; }
         .btn-payhip-opt:hover { background: #33ff95; box-shadow: 0 4px 16px var(--brand-emerald-glow); transform: translateY(-2px); }
 
-        .btn-download-sec { background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-subtle); color: var(--p-ink); }
-        .btn-download-sec:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.2); transform: translateY(-2px); }
+        .btn-payhip-stems { background: var(--p-accent); color: #0a0d14; }
+        .btn-payhip-stems:hover { background: var(--p-accent-hover); box-shadow: 0 4px 16px var(--brand-cyan-glow); transform: translateY(-2px); }
 
         .activation-callout {
             font-size: 12px; line-height: 1.5; color: #e0be43;
@@ -1197,6 +1251,10 @@
             letter-spacing: 0.05em;
         }
 
+        @media (max-width: 1200px) {
+            .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
         @media (max-width: 1024px) {
             .hero__grid { grid-template-columns: 1fr; gap: 40px; text-align: center; }
             .hero__lead, .hero__actions { margin-left: auto; margin-right: auto; justify-content: center; }
@@ -1235,6 +1293,7 @@
                     <li><a href="#theater" data-i18n="nav_demo">Product Demo</a></li>
                     <li><a href="#features" data-i18n="nav_architecture">Architecture</a></li>
                     <li><a href="#optimizer" data-i18n="nav_optimizer">Optimizer</a></li>
+                    <li><a href="#stems-pro" data-i18n="nav_stems">Stems Pro</a></li>
                     <li><a href="#pricing" data-i18n="nav_pricing">Editions</a></li>
                     <li><a href="#roadmap" data-i18n="nav_roadmap">Coming Soon</a></li>
                     <li><a href="#custom" data-i18n="nav_custom">Custom Builds</a></li>
@@ -1532,6 +1591,66 @@
             </div>
         </section>
 
+        <!-- 4B. STEMS PRO SHOWCASE -->
+        <section class="section-stems" id="stems-pro">
+            <div class="wrap">
+                <div class="optimizer-split">
+                    <div class="optimizer-text-col">
+                        <div class="stems-badge">
+                            <span class="pulse-dot"></span>
+                            <span data-i18n="stems_badge">OFFLINE AI AUDIO</span>
+                        </div>
+
+                        <h2 class="section-title">IronLock Stems Pro</h2>
+
+                        <p class="section-desc" data-i18n="stems_main_desc">
+                            Separate vocals, drums, bass, and instruments locally on Windows using AI—100% offline, with no cloud uploads, no accounts, and no recurring subscriptions.
+                        </p>
+
+                        <ul class="optimizer-features-list">
+                            <li><span class="opt-check" style="color:var(--p-accent);">✓</span> <span data-i18n="stems_f1">100% local AI stem separation on your PC</span></li>
+                            <li><span class="opt-check" style="color:var(--p-accent);">✓</span> <span data-i18n="stems_f2">Built-in multitrack mixer for preview, solo, mute & balance</span></li>
+                            <li><span class="opt-check" style="color:var(--p-accent);">✓</span> <span data-i18n="stems_f3">Zero cloud uploads & zero telemetry</span></li>
+                            <li><span class="opt-check" style="color:var(--p-accent);">✓</span> <span data-i18n="stems_f4">One-time perpetual license with manual HWID activation</span></li>
+                            <li><span class="opt-check" style="color:var(--p-accent);">✓</span> <span data-i18n="stems_f5">Includes Windows app, manual, EULA & Terms</span></li>
+                        </ul>
+
+                        <div class="optimizer-actions-row">
+                            <a href="https://payhip.com/b/mh4x2"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn btn--primary"
+                               style="padding: 0 32px;"
+                               data-i18n="stems_purchase_btn">
+                                Acquire Stems Pro on Payhip
+                            </a>
+                        </div>
+                        <div class="mp-note" style="text-align: left; margin-top: 8px;" data-i18n="stems_note">* Instant Payhip download + manual HWID activation (usually 1–2 hours, max 12h).</div>
+                    </div>
+
+                    <div class="optimizer-media-col">
+                        <div class="stems-video-card">
+                            <div class="media-title-bar">
+                                <span class="media-title-dot" style="background:var(--p-accent);"></span>
+                                <span>IronLock Stems Pro — Official Spot</span>
+                            </div>
+                            <video controls autoplay muted loop playsinline preload="auto">
+                                <source src="spot-eng-stems.mp4" type="video/mp4">
+                                Your browser does not support HTML5 video playback.
+                            </video>
+                        </div>
+
+                        <div class="stems-meta-box">
+                            <div class="stems-meta-title" data-i18n="stems_pack_title">INCLUDED IN THE PACKAGE</div>
+                            <p class="stems-meta-copy" data-i18n="stems_pack_desc">
+                                Windows desktop application, user manual, EULA, and Terms of Use in a standalone package tied to your Hardware ID and Payhip Order ID.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- 5. PRICING & EDITIONS -->
         <section class="section-pricing" id="pricing">
             <div class="wrap">
@@ -1683,6 +1802,44 @@
                         </div>
                     </div>
 
+                    <!-- Stems Pro Plan -->
+                    <div class="pricing-card">
+                        <div class="plan-header">
+                            <h3 class="plan-name">Stems <span class="edition-stems-tag">PRO</span></h3>
+                            <p class="plan-target" data-i18n="stems_card_desc">100% offline AI stem separator & multitrack mixer for Windows. Zero cloud, one-time payment.</p>
+                            <div class="plan-price-row">
+                                <span class="plan-price" style="color:var(--p-accent);">$19.00</span>
+                                <span class="plan-period" data-i18n="purchase_price_note">USD (One-time payment)</span>
+                            </div>
+                        </div>
+
+                        <ul class="plan-features-list">
+                            <li data-i18n="stems_f1">✓ 100% local AI stem separation on your PC</li>
+                            <li data-i18n="stems_f2">✓ Built-in multitrack mixer for preview, solo, mute & balance</li>
+                            <li data-i18n="stems_f3">✓ Zero cloud uploads & zero telemetry</li>
+                            <li data-i18n="stems_f4">✓ One-time perpetual license with manual HWID activation</li>
+                            <li data-i18n="stems_f5">✓ Includes Windows app, manual, EULA & Terms</li>
+                        </ul>
+
+                        <div class="plan-actions">
+                            <a href="https://payhip.com/b/mh4x2"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn-full btn-payhip-stems"
+                               data-i18n="stems_purchase_btn"
+                               style="height: 48px; font-size: 15px;">
+                                Acquire Stems Pro on Payhip
+                            </a>
+                        </div>
+
+                        <div class="activation-callout" style="color:var(--p-accent); background:rgba(90,185,252,0.06); border-color:rgba(90,185,252,0.3);" data-i18n="activation_note">
+<strong>Process:</strong> 1. Buy on Payhip (instant download). 2. Run IronLock on your PC. 3. The app shows a short Hardware ID (HWID) — a non-reversible hash of your machine, not personal data. 4. Email it to soporte@ironlockvault.com to receive your lifetime license. Activation is manual: usually 1–2 hours, max 12h. All sales are final — please review the demo before buying.
+                        </div>
+                        <div class="requirements-tag" data-i18n="purchase_req">
+- Compatible with Windows 10 & 11 (64-bit).
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>
@@ -1784,7 +1941,7 @@
 
                 <div class="custom-intro-box">
                     <p data-i18n="custom_intro_1">
-                        If any application in the <strong>IronLock Suite</strong> (Vault, Optimizer, NetGuard, or Rescue) is not an exact fit for your workflow, <strong>we can customize it to match your specific requirements</strong>. Building on top of our proven, 100% offline architecture lets you get a tailored security solution quickly and affordably.
+                        If any application in the <strong>IronLock Suite</strong> (Vault, Optimizer, Stems Pro, NetGuard, or Rescue) is not an exact fit for your workflow, <strong>we can customize it to match your specific requirements</strong>. Building on top of our proven, 100% offline architecture lets you get a tailored security solution quickly and affordably.
                     </p>
                     <p data-i18n="custom_intro_2">
                         Customizing an existing IronLock tool is <strong>significantly faster and more cost-effective</strong> than hiring an external developer or building software from scratch. You leverage our tested AES-256 encryption engines, native Windows ACLs, and zero-telemetry core as a rock-solid foundation for your custom functionality.
@@ -1867,6 +2024,7 @@
                             <select id="cfApp" name="application">
                                 <option value="IronLock Vault (Standard / PRO)">IronLock Vault (Standard / PRO)</option>
                                 <option value="IronLock Optimizer">IronLock Optimizer</option>
+                                <option value="IronLock Stems Pro">IronLock Stems Pro</option>
                                 <option value="IronLock NetGuard">IronLock NetGuard</option>
                                 <option value="IronLock Rescue">IronLock Rescue</option>
                                 <option value="Full Suite / Combined Build">Full Suite / Combined Build</option>
@@ -1934,7 +2092,7 @@
                     </div>
                     <div class="faq-item">
                         <h3 class="faq-q" data-i18n="faq_6_q">Is the IronLock website itself 100% offline?</h3>
-                        <p class="faq-a" data-i18n="faq_6_a">No. The "100% offline" claim applies exclusively to the IronLock software (Vault, Optimizer, NetGuard, Rescue). This website loads fonts from local sources (no Google Fonts CDN), uses GoatCounter for cookie-free aggregate analytics, and Formspree only when you choose to submit a custom development inquiry. No tracking pixels, no advertising cookies, and none of these services connect to the software you download. See our <a href="privacy.html">Privacy Policy</a> and <a href="cookies.html">Cookie Policy</a> for details.</p>
+                        <p class="faq-a" data-i18n="faq_6_a">No. The "100% offline" claim applies exclusively to the IronLock software (Vault, Optimizer, Stems Pro, NetGuard, Rescue). This website loads fonts from local sources (no Google Fonts CDN), uses GoatCounter for cookie-free aggregate analytics, and Formspree only when you choose to submit a custom development inquiry. No tracking pixels, no advertising cookies, and none of these services connect to the software you download. See our <a href="privacy.html">Privacy Policy</a> and <a href="cookies.html">Cookie Policy</a> for details.</p>
                     </div>
                     <div class="faq-item">
                         <h3 class="faq-q" data-i18n="faq_7_q">How long does it take to get my license?</h3>
@@ -1994,6 +2152,7 @@
                 nav_demo: "Demostración",
                 nav_architecture: "Arquitectura",
                 nav_optimizer: "Optimizador",
+                nav_stems: "Stems Pro",
                 nav_pricing: "Ediciones",
                 nav_roadmap: "Próximamente",
                 nav_custom: "A Medida",
@@ -2019,6 +2178,19 @@
                 vt_badge_text: "0/67 Detecciones de Antivirus en escaneos públicos recientes. Verifica las fechas en VirusTotal:",
                 pricing_pre_note: "¿Aún no estás seguro? <a href=\"#theater\">Mira la demo de 2 minutos</a> y revisa la lista de funciones antes de comprar. La activación es manual y suele completarse en 1–2 horas (máx. 12 h) — consulta los pasos debajo de cada edición.",
 
+                stems_badge: "AUDIO IA OFFLINE",
+                stems_main_desc: "Separa voces, batería, bajo e instrumentos de forma local en Windows con IA — 100% offline, sin subir archivos a la nube, sin cuentas y sin suscripciones.",
+                stems_f1: "✓ Separación de stems con IA 100% local en tu PC",
+                stems_f2: "✓ Mezclador multipista integrado para preescucha, solo, mute y balance",
+                stems_f3: "✓ Cero subidas a la nube y cero telemetría",
+                stems_f4: "✓ Licencia perpetua de pago único con activación manual por HWID",
+                stems_f5: "✓ Incluye app para Windows, manual, EULA y Términos",
+                stems_purchase_btn: "Adquirir Stems Pro en Payhip",
+                stems_note: "* Descarga inmediata en Payhip + activación manual por HWID (habitualmente 1–2 horas, máx. 12 h).",
+                stems_pack_title: "INCLUIDO EN LA DESCARGA",
+                stems_pack_desc: "Aplicación de escritorio para Windows, manual de usuario, EULA y Términos de Uso en un paquete autónomo vinculado a tu Hardware ID y Order ID de Payhip.",
+                stems_card_desc: "Separador de stems con IA y mezclador multipista 100% offline para Windows. Sin nube, pago único.",
+
                 roadmap_tag: "ECOSISTEMA EN EXPANSIÓN",
                 roadmap_title: "Próximamente en la Suite IronLock",
                 roadmap_desc: "Dos nuevas herramientas de seguridad para Windows 100% offline y cero telemetría en fase final de desarrollo para completar el ecosistema IronLock.",
@@ -2037,7 +2209,7 @@
 
                 custom_tag: "INGENIERÍA A MEDIDA",
                 custom_title: "¿Faltan funciones?",
-                custom_intro_1: "Si alguna aplicación de la <strong>Suite IronLock</strong> (Vault, Optimizer, NetGuard o Rescue) no se ajusta exactamente a lo que buscas, <strong>podemos personalizarla para adaptarla a tus necesidades</strong>. Construir sobre nuestra base probada 100% offline te permite obtener una solución profesional a medida de forma rápida y económica.",
+                custom_intro_1: "Si alguna aplicación de la <strong>Suite IronLock</strong> (Vault, Optimizer, Stems Pro, NetGuard o Rescue) no se ajusta exactamente a lo que buscas, <strong>podemos personalizarla para adaptarla a tus necesidades</strong>. Construir sobre nuestra base probada 100% offline te permite obtener una solución profesional a medida de forma rápida y económica.",
                 custom_intro_2: "Personalizar una herramienta existente de IronLock resulta <strong>mucho más económico y rápido</strong> que contratar un desarrollo externo o crear el software desde cero. Aprovechas nuestros motores de cifrado AES-256, permisos nativos de Windows y arquitectura sin telemetría como base sólida para sumar las funciones que necesitas.",
                 custom_left_title: "¿Necesitas personalización?",
                 custom_q1: "¿La edición estándar no cubre un requisito específico de tu equipo o empresa?",
@@ -2132,7 +2304,7 @@
                 faq_5_a_part1: "Al ser un estudio independiente sin telemetría, el instalador se distribuye sin un certificado de firma comercial externa, por lo que Windows SmartScreen puede mostrar una advertencia preventiva. Para verificar que nuestro software está limpio (0/67 detecciones en el último escaneo público — fechas visibles en VirusTotal), revisa los reportes públicos:",
                 faq_5_a_part2: " Haz clic en \"Más información\" → \"Ejecutar de todas formas\" para instalar con total seguridad.",
                 faq_6_q: "¿El sitio web de IronLock también es 100% offline?",
-                faq_6_a: "No. El claim \"100% offline\" aplica exclusivamente al software IronLock (Vault, Optimizer, NetGuard, Rescue). Este sitio web carga las fuentes de forma local (sin CDN de Google Fonts), usa GoatCounter para analítica agregada sin cookies y Formspree únicamente cuando decides enviar una consulta de desarrollo a medida. Sin píxeles de seguimiento, sin cookies publicitarias, y ninguno de esos servicios se conecta con el software que descargas. Consulta nuestra <a href=\"privacy.html\">Política de Privacidad</a> y <a href=\"cookies.html\">Política de Cookies</a> para más detalles.",
+                faq_6_a: "No. El claim \"100% offline\" aplica exclusivamente al software IronLock (Vault, Optimizer, Stems Pro, NetGuard, Rescue). Este sitio web carga las fuentes de forma local (sin CDN de Google Fonts), usa GoatCounter para analítica agregada sin cookies y Formspree únicamente cuando decides enviar una consulta de desarrollo a medida. Sin píxeles de seguimiento, sin cookies publicitarias, y ninguno de esos servicios se conecta con el software que descargas. Consulta nuestra <a href=\"privacy.html\">Política de Privacidad</a> y <a href=\"cookies.html\">Política de Cookies</a> para más detalles.",
                 faq_7_q: "¿Cuánto tarda en llegar mi licencia?",
                 faq_7_a: "Como nuestro software es 100% offline y no usamos servidores de activación automáticos, las licencias se generan manualmente vinculadas a tu HWID para máxima seguridad. Recibirás tu clave por correo en un plazo máximo de 12 horas (normalmente 1–2 horas).",
                 faq_8_q: "¿Puedo solicitar un reembolso?",
@@ -2154,6 +2326,7 @@
                 nav_demo: "Product Demo",
                 nav_architecture: "Architecture",
                 nav_optimizer: "Optimizer",
+                nav_stems: "Stems Pro",
                 nav_pricing: "Editions",
                 nav_roadmap: "Coming Soon",
                 nav_custom: "Custom Builds",
@@ -2179,6 +2352,19 @@
                 vt_badge_text: "0/67 Antivirus Detections in recent public scans. Verify timestamps on VirusTotal:",
                 pricing_pre_note: "Not sure yet? <a href=\"#theater\">Watch the 2-minute demo</a> and review the feature list before buying. Activation is manual and typically completed in 1–2 hours (max 12h) — see the steps below each edition.",
 
+                stems_badge: "OFFLINE AI AUDIO",
+                stems_main_desc: "Separate vocals, drums, bass, and instruments locally on Windows using AI—100% offline, with no cloud uploads, no accounts, and no recurring subscriptions.",
+                stems_f1: "✓ 100% local AI stem separation on your PC",
+                stems_f2: "✓ Built-in multitrack mixer for preview, solo, mute & balance",
+                stems_f3: "✓ Zero cloud uploads & zero telemetry",
+                stems_f4: "✓ One-time perpetual license with manual HWID activation",
+                stems_f5: "✓ Includes Windows app, manual, EULA & Terms",
+                stems_purchase_btn: "Acquire Stems Pro on Payhip",
+                stems_note: "* Instant Payhip download + manual HWID activation (usually 1–2 hours, max 12h).",
+                stems_pack_title: "INCLUDED IN THE PACKAGE",
+                stems_pack_desc: "Windows desktop application, user manual, EULA, and Terms of Use in a standalone package tied to your Hardware ID and Payhip Order ID.",
+                stems_card_desc: "100% offline AI stem separator & multitrack mixer for Windows. Zero cloud, one-time payment.",
+
                 roadmap_tag: "EXPANDING ECOSYSTEM",
                 roadmap_title: "Coming Soon to the IronLock Suite",
                 roadmap_desc: "Two new 100% offline, zero-telemetry Windows security tools currently in final development to complete the IronLock defense ecosystem.",
@@ -2197,7 +2383,7 @@
 
                 custom_tag: "BESPOKE ENGINEERING",
                 custom_title: "Missing Features?",
-                custom_intro_1: "If any application in the <strong>IronLock Suite</strong> (Vault, Optimizer, NetGuard, or Rescue) is not an exact fit for your workflow, <strong>we can customize it to match your specific requirements</strong>. Building on top of our proven, 100% offline architecture lets you get a tailored security solution quickly and affordably.",
+                custom_intro_1: "If any application in the <strong>IronLock Suite</strong> (Vault, Optimizer, Stems Pro, NetGuard, or Rescue) is not an exact fit for your workflow, <strong>we can customize it to match your specific requirements</strong>. Building on top of our proven, 100% offline architecture lets you get a tailored security solution quickly and affordably.",
                 custom_intro_2: "Customizing an existing IronLock tool is <strong>significantly faster and more cost-effective</strong> than hiring an external developer or building software from scratch. You leverage our tested AES-256 encryption engines, native Windows ACLs, and zero-telemetry core as a rock-solid foundation for your custom functionality.",
                 custom_left_title: "Do you need customization?",
                 custom_q1: "Does the standard edition not cover an exact requirement of your team or PC?",
@@ -2292,7 +2478,7 @@
                 faq_5_a_part1: "Because IronLock is an independent, zero-telemetry studio and the installer is distributed without a commercial digital signature certificate, Windows SmartScreen may display an initial warning. To verify our software is clean (0/67 detections at the last public scan — timestamps visible on VirusTotal), check the public scans here:",
                 faq_5_a_part2: " Click \"More info\" → \"Run anyway\" to install safely.",
                 faq_6_q: "Is the IronLock website itself 100% offline?",
-                faq_6_a: "No. The \"100% offline\" claim applies exclusively to the IronLock software (Vault, Optimizer, NetGuard, Rescue). This website loads fonts from local sources (no Google Fonts CDN), uses GoatCounter for cookie-free aggregate analytics, and Formspree only when you choose to submit a custom development inquiry. No tracking pixels, no advertising cookies, and none of these services connect to the software you download. See our <a href=\"privacy.html\">Privacy Policy</a> and <a href=\"cookies.html\">Cookie Policy</a> for details.",
+                faq_6_a: "No. The \"100% offline\" claim applies exclusively to the IronLock software (Vault, Optimizer, Stems Pro, NetGuard, Rescue). This website loads fonts from local sources (no Google Fonts CDN), uses GoatCounter for cookie-free aggregate analytics, and Formspree only when you choose to submit a custom development inquiry. No tracking pixels, no advertising cookies, and none of these services connect to the software you download. See our <a href=\"privacy.html\">Privacy Policy</a> and <a href=\"cookies.html\">Cookie Policy</a> for details.",
                 faq_7_q: "How long does it take to get my license?",
                 faq_7_a: "Since our software is 100% offline and we do not use automatic activation servers, licenses are generated manually tied to your HWID for maximum security. You will receive your key by email within a maximum of 12 hours (usually 1–2 hours).",
                 faq_8_q: "Can I request a refund?",
