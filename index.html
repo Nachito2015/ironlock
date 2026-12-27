@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>IronLock Vault: 100% Offline Digital Vault & Endpoint Security</title>
-    <meta name="description" content="IronLock Vault is a 100% offline digital vault and endpoint security suite for Windows. Zero cloud, zero telemetry, one-time payment.">
+    <meta name="description" content="IronLock is a 100% offline Windows security, privacy, optimization, audio AI, firewall, and data recovery suite. Zero cloud, zero telemetry, one-time payment.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="IronLock Vault: 100% Offline Digital Vault & Endpoint Security">
-    <meta property="og:description" content="100% offline digital vault, USB DLP sentinel, system optimizer, and offline AI stem separator for Windows 10 & 11.">
+    <meta property="og:description" content="100% offline digital vault, USB DLP sentinel, system optimizer, AI stem separator, visual firewall, and private data recovery for Windows 10 & 11.">
     <meta property="og:image" content="IronLock_Vault_Pro_Box.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="Logo.png" type="image/png">
@@ -45,6 +45,9 @@
             --brand-gold-glow: rgba(255, 215, 0, 0.16);
             --brand-emerald: #00e676;
             --brand-emerald-glow: rgba(0, 230, 118, 0.18);
+            --brand-netguard: #a78bfa;
+            --brand-netguard-hover: #c4b5fd;
+            --brand-netguard-glow: rgba(167, 139, 250, 0.22);
             --brand-cyan-glow: rgba(90, 185, 252, 0.22);
             --border-subtle: rgba(255, 255, 255, 0.08);
             --border-hover: rgba(90, 185, 252, 0.35);
@@ -198,6 +201,30 @@
             transform: translateY(-2px);
         }
 
+        .btn--netguard {
+            background: var(--brand-netguard);
+            color: #0a0d14;
+            border-color: var(--brand-netguard);
+        }
+
+        .btn--netguard:hover {
+            background: var(--brand-netguard-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 18px var(--brand-netguard-glow);
+        }
+
+        .btn--rescue {
+            background: var(--brand-gold);
+            color: #0a0d14;
+            border-color: var(--brand-gold);
+        }
+
+        .btn--rescue:hover {
+            background: #ffe347;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 18px var(--brand-gold-glow);
+        }
+
         .btn-mercadopago {
             background: rgba(0, 158, 227, 0.08);
             border: 1px solid rgba(0, 158, 227, 0.3);
@@ -234,6 +261,7 @@
             align-items: center;
             justify-content: space-between;
             height: 100%;
+            gap: 16px;
         }
 
         .nav__brand {
@@ -245,6 +273,7 @@
             font-weight: 700;
             font-size: 19px;
             letter-spacing: -0.02em;
+            white-space: nowrap;
         }
 
         .nav__brand img {
@@ -256,24 +285,111 @@
         .nav__menu-links {
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 24px;
             list-style: none;
         }
 
-        .nav__menu-links a {
+        .nav__menu-links a,
+        .nav-dropdown__toggle {
             color: var(--p-muted);
             text-decoration: none;
             font-size: 14px;
             font-weight: 500;
             transition: color 0.2s ease;
+            white-space: nowrap;
+            background: transparent;
+            border: none;
+            font-family: var(--font-text);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
 
-        .nav__menu-links a:hover { color: var(--p-ink); }
+        .nav__menu-links a:hover,
+        .nav-dropdown__toggle:hover,
+        .nav-dropdown.is-open .nav-dropdown__toggle { color: var(--p-ink); }
+
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .nav-dropdown__chevron {
+            font-size: 10px;
+            transition: transform 0.2s var(--ease-out);
+        }
+
+        .nav-dropdown:hover .nav-dropdown__chevron,
+        .nav-dropdown:focus-within .nav-dropdown__chevron,
+        .nav-dropdown.is-open .nav-dropdown__chevron {
+            transform: rotate(180deg);
+        }
+
+        .nav-dropdown__menu {
+            position: absolute;
+            top: calc(100% + 14px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-6px);
+            min-width: 220px;
+            background: #131824;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-md);
+            padding: 8px;
+            list-style: none;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: all 0.2s var(--ease-out);
+            z-index: 1100;
+        }
+
+        .nav-dropdown::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            height: 16px;
+        }
+
+        .nav-dropdown:hover .nav-dropdown__menu,
+        .nav-dropdown:focus-within .nav-dropdown__menu,
+        .nav-dropdown.is-open .nav-dropdown__menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
+        }
+
+        .nav-dropdown__menu li a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 13.5px;
+            color: var(--p-ink);
+            width: 100%;
+        }
+
+        .nav-dropdown__menu li a:hover {
+            background: rgba(90, 185, 252, 0.1);
+            color: #ffffff;
+        }
+
+        .nav-dropdown__dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
 
         .nav__right-controls {
             display: flex;
             align-items: center;
             gap: 16px;
+            flex-shrink: 0;
         }
 
         .lang-switch {
@@ -594,15 +710,24 @@
 
         .card-metric.gold-metric { color: var(--brand-gold); }
 
-        /* Optimizer Showcase */
+        /* Suite Showcases */
         .section-optimizer {
             background: #0d121c;
             border-top: 1px solid var(--border-subtle);
             border-bottom: 1px solid var(--border-subtle);
         }
 
-        /* Stems Pro Showcase */
         .section-stems {
+            background: var(--p-bg);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .section-netguard {
+            background: #0d121c;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .section-rescue {
             background: var(--p-bg);
             border-bottom: 1px solid var(--border-subtle);
         }
@@ -612,6 +737,26 @@
             background: rgba(90, 185, 252, 0.1);
             border: 1px solid rgba(90, 185, 252, 0.32);
             color: var(--p-accent);
+            padding: 5px 14px; border-radius: var(--radius-pill);
+            font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+            text-transform: uppercase; margin-bottom: 20px;
+        }
+
+        .netguard-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(167, 139, 250, 0.1);
+            border: 1px solid rgba(167, 139, 250, 0.35);
+            color: var(--brand-netguard);
+            padding: 5px 14px; border-radius: var(--radius-pill);
+            font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+            text-transform: uppercase; margin-bottom: 20px;
+        }
+
+        .rescue-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.32);
+            color: var(--brand-gold);
             padding: 5px 14px; border-radius: var(--radius-pill);
             font-family: var(--font-mono); font-size: 12px; font-weight: 600;
             text-transform: uppercase; margin-bottom: 20px;
@@ -639,6 +784,14 @@
             padding: 20px 22px;
         }
 
+        .stems-meta-box--netguard {
+            border-color: rgba(167, 139, 250, 0.25);
+        }
+
+        .stems-meta-box--rescue {
+            border-color: rgba(255, 215, 0, 0.25);
+        }
+
         .stems-meta-title {
             font-family: var(--font-mono);
             font-size: 12px;
@@ -658,7 +811,13 @@
             display: grid;
             grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             gap: 56px;
-            align-items: start;
+            align-items: center;
+        }
+
+        @media (min-width: 1025px) {
+            .optimizer-split--reverse .optimizer-media-col {
+                order: -1;
+            }
         }
 
         .optimizer-badge {
@@ -676,10 +835,10 @@
         }
 
         .optimizer-features-list li {
-            display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--p-ink);
+            display: flex; align-items: flex-start; gap: 12px; font-size: 15px; color: var(--p-ink); line-height: 1.5;
         }
 
-        .opt-check { color: var(--brand-emerald); font-weight: bold; }
+        .opt-check { color: var(--brand-emerald); font-weight: bold; flex-shrink: 0; }
 
         .optimizer-actions-row {
             display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px;
@@ -699,6 +858,48 @@
             object-fit: contain; border-radius: var(--radius-sm); display: block; margin: 0 auto;
         }
 
+        .suite-box-card {
+            background: linear-gradient(145deg, rgba(19, 24, 36, 0.85), rgba(10, 13, 20, 0.96));
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .suite-box-card--netguard {
+            border: 1px solid rgba(167, 139, 250, 0.28);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(167, 139, 250, 0.08);
+        }
+
+        .suite-box-card--rescue {
+            border: 1px solid rgba(255, 215, 0, 0.28);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255, 215, 0, 0.08);
+        }
+
+        .suite-box-img {
+            max-width: 100%;
+            width: auto;
+            height: auto;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: var(--radius-sm);
+            display: block;
+            filter: drop-shadow(0 18px 32px rgba(0, 0, 0, 0.75));
+        }
+
+        .rescue-safety-note {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 215, 0, 0.06);
+            border: 1px solid rgba(255, 215, 0, 0.22);
+            color: #e5cf7a;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
         .optimizer-video-card {
             background: #111520;
             border: 1px solid rgba(0, 230, 118, 0.25);
@@ -716,7 +917,10 @@
         .optimizer-video-card video { width: 100%; display: block; background: #000; }
 
         /* Pricing */
-        .section-pricing { background: var(--p-bg); }
+        .section-pricing {
+            background: #0d121c;
+            border-bottom: 1px solid var(--border-subtle);
+        }
 
         /* Trust Badge */
         .vt-trust-badge {
@@ -741,7 +945,7 @@
         /* Pre-purchase note */
         .pricing-pre-note {
             max-width: 820px;
-            margin: 0 auto 32px auto;
+            margin: 0 auto 36px auto;
             text-align: center;
             font-size: 14.5px;
             color: var(--p-ink);
@@ -760,7 +964,7 @@
 
         .pricing-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 24px;
             align-items: stretch;
         }
@@ -769,7 +973,7 @@
             background: var(--p-surface);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-lg);
-            padding: 32px 24px;
+            padding: 32px 26px;
             display: flex; flex-direction: column; justify-content: space-between;
             position: relative;
             transition: all 0.25s var(--ease-out);
@@ -797,6 +1001,8 @@
         .plan-name .edition-pro-tag { color: var(--brand-gold); }
         .plan-name .edition-opt-tag { color: var(--brand-emerald); }
         .plan-name .edition-stems-tag { color: var(--p-accent); }
+        .plan-name .edition-netguard-tag { color: var(--brand-netguard); }
+        .plan-name .edition-rescue-tag { color: var(--brand-gold); }
 
         .plan-target { font-size: 14px; color: var(--p-muted); margin: 0; min-height: 48px; line-height: 1.5; }
 
@@ -830,6 +1036,12 @@
         .btn-payhip-stems { background: var(--p-accent); color: #0a0d14; }
         .btn-payhip-stems:hover { background: var(--p-accent-hover); box-shadow: 0 4px 16px var(--brand-cyan-glow); transform: translateY(-2px); }
 
+        .btn-payhip-netguard { background: var(--brand-netguard); color: #0a0d14; }
+        .btn-payhip-netguard:hover { background: var(--brand-netguard-hover); box-shadow: 0 4px 16px var(--brand-netguard-glow); transform: translateY(-2px); }
+
+        .btn-payhip-rescue { background: var(--brand-gold); color: #0a0d14; }
+        .btn-payhip-rescue:hover { background: #ffe347; box-shadow: 0 4px 16px var(--brand-gold-glow); transform: translateY(-2px); }
+
         .activation-callout {
             font-size: 12px; line-height: 1.5; color: #e0be43;
             background: rgba(255, 215, 0, 0.06); border: 1px dashed rgba(255, 215, 0, 0.3);
@@ -837,132 +1049,6 @@
         }
 
         .requirements-tag { font-size: 11px; color: var(--p-muted); text-align: center; margin-top: 8px; }
-
-        /* Roadmap / Coming Soon */
-        .section-roadmap {
-            background: #0d121c;
-            border-top: 1px solid var(--border-subtle);
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .roadmap-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 32px;
-            align-items: stretch;
-        }
-
-        .roadmap-card {
-            background: var(--p-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            padding: 32px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            transition: all 0.25s var(--ease-out);
-        }
-
-        .roadmap-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--border-hover);
-            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
-        }
-
-        .roadmap-header {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .roadmap-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            width: fit-content;
-            background: rgba(90, 185, 252, 0.1);
-            border: 1px solid rgba(90, 185, 252, 0.3);
-            color: var(--p-accent);
-            padding: 4px 12px;
-            border-radius: var(--radius-pill);
-            font-family: var(--font-mono);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .roadmap-badge.badge-rescue {
-            background: rgba(255, 215, 0, 0.1);
-            border-color: rgba(255, 215, 0, 0.3);
-            color: var(--brand-gold);
-        }
-
-        .roadmap-title {
-            font-size: 24px;
-            font-weight: 700;
-            color: #ffffff;
-            margin: 4px 0 0 0;
-        }
-
-        .roadmap-subtitle {
-            font-size: 15px;
-            color: var(--p-muted);
-            margin: 0;
-        }
-
-        .roadmap-video-frame {
-            background: #111520;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: var(--radius-md);
-            overflow: hidden;
-        }
-
-        .roadmap-video-frame video {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            display: block;
-            background: #000;
-            object-fit: cover;
-        }
-
-        .roadmap-features {
-            list-style: none;
-            padding: 0;
-            margin: 4px 0 0 0;
-            display: grid;
-            gap: 12px;
-        }
-
-        .roadmap-features li {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            font-size: 14px;
-            color: var(--p-ink);
-            line-height: 1.5;
-        }
-
-        .roadmap-check {
-            color: var(--p-accent);
-            font-weight: 700;
-            flex-shrink: 0;
-        }
-
-        .roadmap-check.check-gold {
-            color: var(--brand-gold);
-        }
-
-        .roadmap-footer-tag {
-            margin-top: auto;
-            padding-top: 16px;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
-            font-family: var(--font-mono);
-            font-size: 11px;
-            color: var(--p-muted);
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-        }
 
         /* Custom Development / Tailored Builds */
         .section-custom {
@@ -1261,7 +1347,6 @@
             .hero-facts-row { justify-content: center; }
             .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .pricing-grid { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; }
-            .roadmap-grid { grid-template-columns: 1fr; max-width: 640px; margin: 0 auto; }
             .custom-columns { grid-template-columns: 1fr; }
             .optimizer-split { grid-template-columns: 1fr; gap: 40px; }
             .nav__menu-links { display: none; }
@@ -1272,6 +1357,7 @@
             .vt-trust-badge { flex-direction: column; text-align: center; border-radius: var(--radius-lg); }
             .custom-intro-box, .custom-form-card { padding: 24px; }
             .custom-form-grid { grid-template-columns: 1fr; }
+            .suite-box-img { max-height: 320px; }
         }
     </style>
 </head>
@@ -1292,10 +1378,20 @@
                 <ul class="nav__menu-links">
                     <li><a href="#theater" data-i18n="nav_demo">Product Demo</a></li>
                     <li><a href="#features" data-i18n="nav_architecture">Architecture</a></li>
-                    <li><a href="#optimizer" data-i18n="nav_optimizer">Optimizer</a></li>
-                    <li><a href="#stems-pro" data-i18n="nav_stems">Stems Pro</a></li>
+                    <li class="nav-dropdown" id="suiteDropdown">
+                        <button type="button" class="nav-dropdown__toggle" id="suiteDropdownBtn" aria-expanded="false" aria-haspopup="true">
+                            <span data-i18n="nav_suite">Suite</span>
+                            <span class="nav-dropdown__chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <ul class="nav-dropdown__menu" role="menu">
+                            <li role="none"><a role="menuitem" href="#features"><span data-i18n="nav_vault">IronLock Vault</span><span class="nav-dropdown__dot" style="background:var(--p-accent);"></span></a></li>
+                            <li role="none"><a role="menuitem" href="#optimizer"><span data-i18n="nav_optimizer">Optimizer</span><span class="nav-dropdown__dot" style="background:var(--brand-emerald);"></span></a></li>
+                            <li role="none"><a role="menuitem" href="#stems-pro"><span data-i18n="nav_stems">Stems Pro</span><span class="nav-dropdown__dot" style="background:var(--p-accent);"></span></a></li>
+                            <li role="none"><a role="menuitem" href="#netguard"><span data-i18n="nav_netguard">NetGuard</span><span class="nav-dropdown__dot" style="background:var(--brand-netguard);"></span></a></li>
+                            <li role="none"><a role="menuitem" href="#rescue"><span data-i18n="nav_rescue">Rescue</span><span class="nav-dropdown__dot" style="background:var(--brand-gold);"></span></a></li>
+                        </ul>
+                    </li>
                     <li><a href="#pricing" data-i18n="nav_pricing">Editions</a></li>
-                    <li><a href="#roadmap" data-i18n="nav_roadmap">Coming Soon</a></li>
                     <li><a href="#custom" data-i18n="nav_custom">Custom Builds</a></li>
                     <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
                 </ul>
@@ -1560,12 +1656,13 @@
                         <div class="optimizer-actions-row">
                             <a href="https://payhip.com/b/M0Lk6" 
                                target="_blank" 
+                               rel="noopener noreferrer"
                                class="btn btn--primary" 
                                style="background:var(--brand-emerald); color:#0a0d14; padding: 0 32px;"
                                data-i18n="opt_purchase_btn">
                                 Acquire Optimizer License ($9.00 USD)
                             </a>
-                            <a href="https://mpago.la/2NtZzsU" target="_blank" class="btn btn-mercadopago" data-i18n="mp_btn">
+                            <a href="https://mpago.la/2NtZzsU" target="_blank" rel="noopener noreferrer" class="btn btn-mercadopago" data-i18n="mp_btn">
                                 Mercado Pago (LatAm Only)
                             </a>
                         </div>
@@ -1651,6 +1748,116 @@
             </div>
         </section>
 
+        <!-- 4C. NETGUARD SHOWCASE -->
+        <section class="section-netguard" id="netguard">
+            <div class="wrap">
+                <div class="optimizer-split">
+                    <div class="optimizer-text-col">
+                        <div class="netguard-badge">
+                            <span class="pulse-dot" style="background:var(--brand-netguard); box-shadow:0 0 8px var(--brand-netguard);"></span>
+                            <span data-i18n="netguard_badge">AVAILABLE NOW · v1.0.0</span>
+                        </div>
+
+                        <h2 class="section-title">IronLock NetGuard</h2>
+
+                        <p class="section-desc" data-i18n="netguard_main_desc">
+                            Take total control of every connection leaving your Windows PC. Monitor active traffic per app, block unwanted outbound access in a single click, and isolate your machine instantly with Total Air-Gap Mode—completely offline and subscription-free.
+                        </p>
+
+                        <ul class="optimizer-features-list">
+                            <li><span class="opt-check" style="color:var(--brand-netguard);">✓</span> <span data-i18n="netguard_f1">Real-time connection & traffic monitor per application</span></li>
+                            <li><span class="opt-check" style="color:var(--brand-netguard);">✓</span> <span data-i18n="netguard_f2">1-click outbound internet blocking for any app</span></li>
+                            <li><span class="opt-check" style="color:var(--brand-netguard);">✓</span> <span data-i18n="netguard_f3">Built-in Windows telemetry shielding for stronger privacy</span></li>
+                            <li><span class="opt-check" style="color:var(--brand-netguard);">✓</span> <span data-i18n="netguard_f4">"Total Air-Gap Mode" kill-switch: cuts all network traffic instantly</span></li>
+                            <li><span class="opt-check" style="color:var(--brand-netguard);">✓</span> <span data-i18n="netguard_f5">100% offline, zero telemetry & perpetual one-time license</span></li>
+                        </ul>
+
+                        <div class="optimizer-actions-row">
+                            <a href="https://payhip.com/b/srBuR"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn btn--netguard"
+                               style="padding: 0 32px;"
+                               data-i18n="netguard_showcase_btn">
+                                Acquire NetGuard ($15.00 USD)
+                            </a>
+                        </div>
+                        <div class="mp-note" style="text-align: left; margin-top: 8px;" data-i18n="netguard_note">* Instant Payhip download + manual HWID activation (usually 1–2 hours, max 12h).</div>
+                    </div>
+
+                    <div class="optimizer-media-col">
+                        <div class="suite-box-card suite-box-card--netguard">
+                            <img src="Box_Net_Guard.jpg" alt="IronLock NetGuard Box Edition" class="suite-box-img">
+                        </div>
+
+                        <div class="stems-meta-box stems-meta-box--netguard">
+                            <div class="stems-meta-title" style="color:var(--brand-netguard);" data-i18n="netguard_pack_title">INCLUDED IN THE PACKAGE</div>
+                            <p class="stems-meta-copy" data-i18n="netguard_pack_desc">
+                                Clean Windows 10/11 (64-bit) installer with background protection service and perpetual offline activation tied to your Hardware ID.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4D. RESCUE SHOWCASE -->
+        <section class="section-rescue" id="rescue">
+            <div class="wrap">
+                <div class="optimizer-split optimizer-split--reverse">
+                    <div class="optimizer-text-col">
+                        <div class="rescue-badge">
+                            <span class="pulse-dot" style="background:var(--brand-gold); box-shadow:0 0 8px var(--brand-gold);"></span>
+                            <span data-i18n="rescue_badge">AVAILABLE NOW · v1.0.0</span>
+                        </div>
+
+                        <h2 class="section-title">IronLock Rescue</h2>
+
+                        <p class="section-desc" data-i18n="rescue_main_desc">
+                            Recover lost photos, documents, archives, and formatted drives privately on your Windows PC. Fast local scanning, zero recovery size limits, zero cloud uploads, and a one-time perpetual license you own forever.
+                        </p>
+
+                        <ul class="optimizer-features-list">
+                            <li><span class="opt-check" style="color:var(--brand-gold);">✓</span> <span data-i18n="rescue_f1">Fast, heavy-duty scanning with smooth local indexing</span></li>
+                            <li><span class="opt-check" style="color:var(--brand-gold);">✓</span> <span data-i18n="rescue_f2">Quick & Deep recovery for deleted files, formatted or missing partitions</span></li>
+                            <li><span class="opt-check" style="color:var(--brand-gold);">✓</span> <span data-i18n="rescue_f3">Disk imaging support to safeguard drives during recovery</span></li>
+                            <li><span class="opt-check" style="color:var(--brand-gold);">✓</span> <span data-i18n="rescue_f4">Built-in SSD protection toggle to help prevent permanent deletion</span></li>
+                            <li><span class="opt-check" style="color:var(--brand-gold);">✓</span> <span data-i18n="rescue_f5">No GB caps, 100% offline & perpetual one-time license</span></li>
+                        </ul>
+
+                        <div class="rescue-safety-note" data-i18n="rescue_safety_note">
+                            <strong>Good practice:</strong> Install IronLock Rescue and save recovered files on a different drive than the one you are scanning. Sectors already overwritten or cleared by SSD TRIM cannot be recovered.
+                        </div>
+
+                        <div class="optimizer-actions-row">
+                            <a href="https://payhip.com/b/anh05"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn btn--rescue"
+                               style="padding: 0 32px;"
+                               data-i18n="rescue_showcase_btn">
+                                Acquire Rescue ($19.00 USD)
+                            </a>
+                        </div>
+                        <div class="mp-note" style="text-align: left; margin-top: 8px;" data-i18n="rescue_note">* Instant Payhip download + manual HWID activation (usually 1–2 hours, max 12h).</div>
+                    </div>
+
+                    <div class="optimizer-media-col">
+                        <div class="suite-box-card suite-box-card--rescue">
+                            <img src="Iron_Lock_Rescue_Box.jpg" alt="IronLock Rescue Box Edition" class="suite-box-img">
+                        </div>
+
+                        <div class="stems-meta-box stems-meta-box--rescue">
+                            <div class="stems-meta-title" style="color:var(--brand-gold);" data-i18n="rescue_pack_title">INCLUDED IN THE PACKAGE</div>
+                            <p class="stems-meta-copy" data-i18n="rescue_pack_desc">
+                                Windows 10/11 (64-bit) installer, quick-start recovery guide, README, and perpetual offline activation tied to your Hardware ID.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- 5. PRICING & EDITIONS -->
         <section class="section-pricing" id="pricing">
             <div class="wrap">
@@ -1699,12 +1906,13 @@
                         <div class="plan-actions">
                             <a href="https://payhip.com/buy?link=tmTzX" 
                                target="_blank" 
+                               rel="noopener noreferrer"
                                class="btn-full btn-payhip-std" 
                                data-i18n="purchase_btn"
                                style="height: 48px; font-size: 15px;">
                                 Acquire Standard License
                             </a>
-                            <a href="https://mpago.la/2Sc8pK5" target="_blank" class="btn-full btn-mercadopago" data-i18n="mp_btn" style="height: 44px; font-size: 14px;">
+                            <a href="https://mpago.la/2Sc8pK5" target="_blank" rel="noopener noreferrer" class="btn-full btn-mercadopago" data-i18n="mp_btn" style="height: 44px; font-size: 14px;">
                                 Mercado Pago (LatAm Only)
                             </a>
                             <div class="mp-note" data-i18n="mp_note">* Secure manual HWID activation. You will receive your key in less than 12 hours (usually 1-2 hours).</div>
@@ -1714,7 +1922,7 @@
 <strong>Process:</strong> 1. Buy on Payhip (instant download). 2. Run IronLock on your PC. 3. The app shows a short Hardware ID (HWID) — a non-reversible hash of your machine, not personal data. 4. Email it to soporte@ironlockvault.com to receive your lifetime license. Activation is manual: usually 1–2 hours, max 12h. All sales are final — please review the demo before buying.
                         </div>
                         <div class="requirements-tag" data-i18n="purchase_req">
-- Compatible with Windows 10 & 11 (64-bit).
+* Compatible with Windows 10 & 11 (64-bit).
                         </div>
                     </div>
 
@@ -1742,12 +1950,13 @@
                         <div class="plan-actions">
                             <a href="https://payhip.com/b/Ozg9V" 
                                target="_blank" 
+                               rel="noopener noreferrer"
                                class="btn-full btn-payhip-pro" 
                                data-i18n="purchase_pro_btn"
                                style="height: 48px; font-size: 15px;">
                                 Acquire PRO License
                             </a>
-                            <a href="https://mpago.la/2fw4qW4" target="_blank" class="btn-full btn-mercadopago" data-i18n="mp_btn" style="height: 44px; font-size: 14px;">
+                            <a href="https://mpago.la/2fw4qW4" target="_blank" rel="noopener noreferrer" class="btn-full btn-mercadopago" data-i18n="mp_btn" style="height: 44px; font-size: 14px;">
                                 Mercado Pago (LatAm Only)
                             </a>
                             <div class="mp-note" data-i18n="mp_note">* Secure manual HWID activation. You will receive your key in less than 12 hours (usually 1-2 hours).</div>
@@ -1757,7 +1966,7 @@
 <strong>Process:</strong> 1. Buy on Payhip (instant download). 2. Run IronLock on your PC. 3. The app shows a short Hardware ID (HWID) — a non-reversible hash of your machine, not personal data. 4. Email it to soporte@ironlockvault.com to receive your lifetime license. Activation is manual: usually 1–2 hours, max 12h. All sales are final — please review the demo before buying.
                         </div>
                         <div class="requirements-tag" data-i18n="purchase_req">
-- Compatible with Windows 10 & 11 (64-bit).
+* Compatible with Windows 10 & 11 (64-bit).
                         </div>
                     </div>
 
@@ -1783,12 +1992,13 @@
                         <div class="plan-actions">
                             <a href="https://payhip.com/b/M0Lk6" 
                                target="_blank" 
+                               rel="noopener noreferrer"
                                class="btn-full btn-payhip-opt" 
                                data-i18n="opt_purchase_btn"
                                style="height: 48px; font-size: 15px;">
                                 Acquire Optimizer License
                             </a>
-                            <a href="https://mpago.la/2NtZzsU" target="_blank" class="btn-full btn-mercadopago" data-i18n="mp_btn" style="height: 44px; font-size: 14px;">
+                            <a href="https://mpago.la/2NtZzsU" target="_blank" rel="noopener noreferrer" class="btn-full btn-mercadopago" data-i18n="mp_btn" style="height: 44px; font-size: 14px;">
                                 Mercado Pago (LatAm Only)
                             </a>
                             <div class="mp-note" data-i18n="mp_note">* Secure manual HWID activation. You will receive your key in less than 12 hours (usually 1-2 hours).</div>
@@ -1798,7 +2008,7 @@
 <strong>Process:</strong> 1. Buy on Payhip (instant download). 2. Run IronLock on your PC. 3. The app shows a short Hardware ID (HWID) — a non-reversible hash of your machine, not personal data. 4. Email it to soporte@ironlockvault.com to receive your lifetime license. Activation is manual: usually 1–2 hours, max 12h. All sales are final — please review the demo before buying.
                         </div>
                         <div class="requirements-tag" data-i18n="purchase_req">
-- Compatible with Windows 10 & 11 (64-bit).
+* Compatible with Windows 10 & 11 (64-bit).
                         </div>
                     </div>
 
@@ -1836,7 +2046,83 @@
 <strong>Process:</strong> 1. Buy on Payhip (instant download). 2. Run IronLock on your PC. 3. The app shows a short Hardware ID (HWID) — a non-reversible hash of your machine, not personal data. 4. Email it to soporte@ironlockvault.com to receive your lifetime license. Activation is manual: usually 1–2 hours, max 12h. All sales are final — please review the demo before buying.
                         </div>
                         <div class="requirements-tag" data-i18n="purchase_req">
-- Compatible with Windows 10 & 11 (64-bit).
+* Compatible with Windows 10 & 11 (64-bit).
+                        </div>
+                    </div>
+
+                    <!-- NetGuard Plan -->
+                    <div class="pricing-card">
+                        <div class="plan-header">
+                            <h3 class="plan-name">IronLock <span class="edition-netguard-tag">NETGUARD</span></h3>
+                            <p class="plan-target" data-i18n="netguard_card_desc">Visual firewall & 1-click Air-Gap kill-switch for Windows. Zero telemetry, one-time payment.</p>
+                            <div class="plan-price-row">
+                                <span class="plan-price" style="color:var(--brand-netguard);">$15.00</span>
+                                <span class="plan-period" data-i18n="purchase_price_note">USD (One-time payment)</span>
+                            </div>
+                        </div>
+
+                        <ul class="plan-features-list">
+                            <li data-i18n="netguard_f1">✓ Real-time connection & traffic monitor per application</li>
+                            <li data-i18n="netguard_f2">✓ 1-click outbound internet blocking for any app</li>
+                            <li data-i18n="netguard_f3">✓ Built-in Windows telemetry shielding for stronger privacy</li>
+                            <li data-i18n="netguard_f4">✓ "Total Air-Gap Mode" kill-switch: cuts all network traffic instantly</li>
+                            <li data-i18n="netguard_f5">✓ 100% offline, zero telemetry & perpetual one-time license</li>
+                        </ul>
+
+                        <div class="plan-actions">
+                            <a href="https://payhip.com/b/srBuR"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn-full btn-payhip-netguard"
+                               data-i18n="netguard_purchase_btn"
+                               style="height: 48px; font-size: 15px;">
+                                Acquire NetGuard License
+                            </a>
+                        </div>
+
+                        <div class="activation-callout" style="color:var(--brand-netguard); background:rgba(167,139,250,0.06); border-color:rgba(167,139,250,0.32);" data-i18n="activation_note">
+<strong>Process:</strong> 1. Buy on Payhip (instant download). 2. Run IronLock on your PC. 3. The app shows a short Hardware ID (HWID) — a non-reversible hash of your machine, not personal data. 4. Email it to soporte@ironlockvault.com to receive your lifetime license. Activation is manual: usually 1–2 hours, max 12h. All sales are final — please review the demo before buying.
+                        </div>
+                        <div class="requirements-tag" data-i18n="purchase_req">
+* Compatible with Windows 10 & 11 (64-bit).
+                        </div>
+                    </div>
+
+                    <!-- Rescue Plan -->
+                    <div class="pricing-card">
+                        <div class="plan-header">
+                            <h3 class="plan-name">IronLock <span class="edition-rescue-tag">RESCUE</span></h3>
+                            <p class="plan-target" data-i18n="rescue_card_desc">Private offline data recovery & disk imaging for Windows. No GB limits, one-time payment.</p>
+                            <div class="plan-price-row">
+                                <span class="plan-price" style="color:var(--brand-gold);">$19.00</span>
+                                <span class="plan-period" data-i18n="purchase_price_note">USD (One-time payment)</span>
+                            </div>
+                        </div>
+
+                        <ul class="plan-features-list">
+                            <li data-i18n="rescue_f1">✓ Fast, heavy-duty scanning with smooth local indexing</li>
+                            <li data-i18n="rescue_f2">✓ Quick & Deep recovery for deleted files, formatted or missing partitions</li>
+                            <li data-i18n="rescue_f3">✓ Disk imaging support to safeguard drives during recovery</li>
+                            <li data-i18n="rescue_f4">✓ Built-in SSD protection toggle to help prevent permanent deletion</li>
+                            <li data-i18n="rescue_f5">✓ No GB caps, 100% offline & perpetual one-time license</li>
+                        </ul>
+
+                        <div class="plan-actions">
+                            <a href="https://payhip.com/b/anh05"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn-full btn-payhip-rescue"
+                               data-i18n="rescue_purchase_btn"
+                               style="height: 48px; font-size: 15px;">
+                                Acquire Rescue License
+                            </a>
+                        </div>
+
+                        <div class="activation-callout" data-i18n="activation_note">
+<strong>Process:</strong> 1. Buy on Payhip (instant download). 2. Run IronLock on your PC. 3. The app shows a short Hardware ID (HWID) — a non-reversible hash of your machine, not personal data. 4. Email it to soporte@ironlockvault.com to receive your lifetime license. Activation is manual: usually 1–2 hours, max 12h. All sales are final — please review the demo before buying.
+                        </div>
+                        <div class="requirements-tag" data-i18n="rescue_req">
+* Compatible with Windows 10 & 11 (64-bit). Admin privileges required.
                         </div>
                     </div>
 
@@ -1844,90 +2130,7 @@
             </div>
         </section>
 
-        <!-- 6. COMING SOON / ROADMAP -->
-        <section class="section-roadmap" id="roadmap">
-            <div class="wrap">
-                <div class="section-header-block">
-                    <div class="section-tag" data-i18n="roadmap_tag">EXPANDING ECOSYSTEM</div>
-                    <h2 class="section-title" data-i18n="roadmap_title">Coming Soon to the IronLock Suite</h2>
-                    <p class="section-desc" data-i18n="roadmap_desc">Two new 100% offline, zero-telemetry Windows security tools currently in final development to complete the IronLock defense ecosystem.</p>
-                </div>
-
-                <div class="roadmap-grid">
-
-                    <!-- Card 1: IronLock NetGuard -->
-                    <article class="roadmap-card">
-                        <div class="roadmap-header">
-                            <span class="roadmap-badge">
-                                <span class="pulse-dot"></span>
-                                <span data-i18n="roadmap_badge_soon">COMING SOON</span>
-                            </span>
-                            <h3 class="roadmap-title">IronLock NetGuard</h3>
-                            <p class="roadmap-subtitle" data-i18n="netguard_subtitle">Visual Firewall & 1-Click Air-Gap Mode</p>
-                        </div>
-
-                        <div class="roadmap-video-frame">
-                            <div class="media-title-bar">
-                                <span class="media-title-dot" style="background:var(--p-accent);"></span>
-                                <span>IronLock NetGuard — Official Preview</span>
-                            </div>
-                            <video controls playsinline preload="metadata">
-                                <source src="assetsnetguard-demo-en.mp4" type="video/mp4">
-                                Your browser does not support HTML5 video playback.
-                            </video>
-                        </div>
-
-                        <ul class="roadmap-features">
-                            <li><span class="roadmap-check">✓</span> <span data-i18n="netguard_f1">Real-time connection & traffic monitor per process (ETW)</span></li>
-                            <li><span class="roadmap-check">✓</span> <span data-i18n="netguard_f2">1-click outbound internet blocking per application</span></li>
-                            <li><span class="roadmap-check">✓</span> <span data-i18n="netguard_f3">Native Windows Filtering Platform (WFP) telemetry blocker</span></li>
-                            <li><span class="roadmap-check">✓</span> <span data-i18n="netguard_f4">"Total Air-Gap Mode" kill-switch: cuts all network traffic instantly</span></li>
-                        </ul>
-
-                        <div class="roadmap-footer-tag" data-i18n="roadmap_standard_tag">
-                            100% OFFLINE • ZERO TELEMETRY • PERPETUAL LICENSE
-                        </div>
-                    </article>
-
-                    <!-- Card 2: IronLock Rescue -->
-                    <article class="roadmap-card">
-                        <div class="roadmap-header">
-                            <span class="roadmap-badge badge-rescue">
-                                <span class="pulse-dot" style="background:var(--brand-gold); box-shadow:0 0 8px var(--brand-gold);"></span>
-                                <span data-i18n="roadmap_badge_soon">COMING SOON</span>
-                            </span>
-                            <h3 class="roadmap-title">IronLock Rescue</h3>
-                            <p class="roadmap-subtitle" data-i18n="rescue_subtitle">Forensic Data Recovery & Bit-by-Bit Disk Imaging</p>
-                        </div>
-
-                        <div class="roadmap-video-frame">
-                            <div class="media-title-bar">
-                                <span class="media-title-dot" style="background:var(--brand-gold);"></span>
-                                <span>IronLock Rescue — Official Preview</span>
-                            </div>
-                            <video controls playsinline preload="metadata">
-                                <source src="IronLock Rescue-Spot.mp4" type="video/mp4">
-                                Your browser does not support HTML5 video playback.
-                            </video>
-                        </div>
-
-                        <ul class="roadmap-features">
-                            <li><span class="roadmap-check check-gold">✓</span> <span data-i18n="rescue_f1">High-performance C++ core (MFT & USN Journal analysis)</span></li>
-                            <li><span class="roadmap-check check-gold">✓</span> <span data-i18n="rescue_f2">100% offline Raw Recovery for deleted or formatted partitions</span></li>
-                            <li><span class="roadmap-check check-gold">✓</span> <span data-i18n="rescue_f3">Forensic bit-by-bit disk cloning to prevent further data loss</span></li>
-                            <li><span class="roadmap-check check-gold">✓</span> <span data-i18n="rescue_f4">Local TRIM damage telemetry for SSD health transparency</span></li>
-                        </ul>
-
-                        <div class="roadmap-footer-tag" data-i18n="roadmap_standard_tag">
-                            100% OFFLINE • ZERO TELEMETRY • PERPETUAL LICENSE
-                        </div>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- 7. CUSTOM DEVELOPMENT / BESPOKE BUILDS -->
+        <!-- 6. CUSTOM DEVELOPMENT / BESPOKE BUILDS -->
         <section class="section-custom" id="custom">
             <div class="wrap">
                 <div class="section-header-block" style="margin-bottom: 24px;">
@@ -2052,7 +2255,7 @@
             </div>
         </section>
 
-        <!-- 8. FAQ -->
+        <!-- 7. FAQ -->
         <section class="section-faq" id="faq">
             <div class="wrap">
                 <div class="section-header-block">
@@ -2108,7 +2311,7 @@
 
     </main>
 
-    <!-- 9. FOOTER -->
+    <!-- 8. FOOTER -->
     <footer class="footer-tech">
         <div class="wrap">
             <div class="footer-closing-card">
@@ -2151,10 +2354,13 @@
             es: {
                 nav_demo: "Demostración",
                 nav_architecture: "Arquitectura",
+                nav_suite: "Suite",
+                nav_vault: "IronLock Vault",
                 nav_optimizer: "Optimizador",
                 nav_stems: "Stems Pro",
+                nav_netguard: "NetGuard",
+                nav_rescue: "Rescue",
                 nav_pricing: "Ediciones",
-                nav_roadmap: "Próximamente",
                 nav_custom: "A Medida",
                 nav_faq: "Preguntas",
                 nav_cta: "Obtener IronLock",
@@ -2191,21 +2397,35 @@
                 stems_pack_desc: "Aplicación de escritorio para Windows, manual de usuario, EULA y Términos de Uso en un paquete autónomo vinculado a tu Hardware ID y Order ID de Payhip.",
                 stems_card_desc: "Separador de stems con IA y mezclador multipista 100% offline para Windows. Sin nube, pago único.",
 
-                roadmap_tag: "ECOSISTEMA EN EXPANSIÓN",
-                roadmap_title: "Próximamente en la Suite IronLock",
-                roadmap_desc: "Dos nuevas herramientas de seguridad para Windows 100% offline y cero telemetría en fase final de desarrollo para completar el ecosistema IronLock.",
-                roadmap_badge_soon: "PRÓXIMAMENTE",
-                roadmap_standard_tag: "100% OFFLINE • CERO TELEMETRÍA • LICENCIA PERPETUA",
-                netguard_subtitle: "Firewall Visual y Modo Air-Gap en 1 Clic",
-                netguard_f1: "Monitor de conexiones y tráfico en tiempo real por proceso (ETW)",
-                netguard_f2: "Bloqueo de salida a internet en 1 clic por aplicación",
-                netguard_f3: "Bloqueo nativo de telemetría de Windows mediante WFP",
-                netguard_f4: "Botón \"Modo Air-Gap Total\": corta el tráfico de red al instante",
-                rescue_subtitle: "Recuperación Forense de Datos e Imágenes de Disco",
-                rescue_f1: "Motor de alto rendimiento en C++ (análisis MFT y USN Journal)",
-                rescue_f2: "Recuperación en crudo (Raw Recovery) 100% offline para particiones borradas o formateadas",
-                rescue_f3: "Clonación forense de discos bit a bit para evitar pérdida adicional de datos",
-                rescue_f4: "Telemetría local de daño TRIM para transparencia en unidades SSD",
+                netguard_badge: "DISPONIBLE · v1.0.0",
+                netguard_main_desc: "Toma el control total de cada conexión que sale de tu PC con Windows. Supervisa el tráfico activo por aplicación, bloquea accesos no deseados en un clic y aísla tu equipo al instante con el Modo Air-Gap Total — sin internet ni suscripciones.",
+                netguard_f1: "✓ Monitor de conexiones y tráfico en tiempo real por aplicación",
+                netguard_f2: "✓ Bloqueo de salida a internet en 1 clic para cualquier app",
+                netguard_f3: "✓ Escudo contra telemetría de Windows para mayor privacidad",
+                netguard_f4: "✓ Botón \"Modo Air-Gap Total\": corta el tráfico de red al instante",
+                netguard_f5: "✓ 100% offline, cero telemetría y licencia perpetua de pago único",
+                netguard_showcase_btn: "Adquirir NetGuard ($15.00 USD)",
+                netguard_purchase_btn: "Adquirir Licencia NetGuard",
+                netguard_note: "* Descarga inmediata en Payhip + activación manual por HWID (habitualmente 1–2 horas, máx. 12 h).",
+                netguard_pack_title: "INCLUIDO EN LA DESCARGA",
+                netguard_pack_desc: "Instalador limpio para Windows 10/11 (64 bits) con servicio de protección local y activación perpetua offline vinculada a tu Hardware ID.",
+                netguard_card_desc: "Firewall visual y botón Air-Gap en 1 clic para Windows. Cero telemetría, pago único.",
+
+                rescue_badge: "DISPONIBLE · v1.0.0",
+                rescue_main_desc: "Recupera fotos, documentos, archivos y unidades formateadas de forma privada en tu PC con Windows. Escaneo rápido local, sin límites de GB, sin subidas a la nube y con licencia perpetua de pago único.",
+                rescue_f1: "✓ Escaneo ágil de alto rendimiento con indexación local fluida",
+                rescue_f2: "✓ Recuperación rápida y profunda para archivos borrados o particiones dañadas/formateadas",
+                rescue_f3: "✓ Creación de imágenes de disco para resguardar unidades antes de recuperar",
+                rescue_f4: "✓ Escudo protector integrado para SSD que ayuda a evitar borrados definitivos",
+                rescue_f5: "✓ Sin límites de GB, 100% offline y licencia perpetua de pago único",
+                rescue_safety_note: "<strong>Buena práctica:</strong> Instala IronLock Rescue y guarda los archivos recuperados en una unidad distinta al disco que estás escaneando. Los sectores ya sobrescritos o eliminados por TRIM en SSD no pueden recuperarse.",
+                rescue_showcase_btn: "Adquirir Rescue ($19.00 USD)",
+                rescue_purchase_btn: "Adquirir Licencia Rescue",
+                rescue_note: "* Descarga inmediata en Payhip + activación manual por HWID (habitualmente 1–2 horas, máx. 12 h).",
+                rescue_pack_title: "INCLUIDO EN LA DESCARGA",
+                rescue_pack_desc: "Instalador para Windows 10/11 (64 bits), guía rápida de recuperación, README y activación perpetua offline vinculada a tu Hardware ID.",
+                rescue_card_desc: "Recuperación privada de datos e imágenes de disco para Windows. Sin límites de GB, pago único.",
+                rescue_req: "* Compatible con Windows 10 y 11 (64 bits). Requiere permisos de Administrador.",
 
                 custom_tag: "INGENIERÍA A MEDIDA",
                 custom_title: "¿Faltan funciones?",
@@ -2325,10 +2545,13 @@
             en: {
                 nav_demo: "Product Demo",
                 nav_architecture: "Architecture",
+                nav_suite: "Suite",
+                nav_vault: "IronLock Vault",
                 nav_optimizer: "Optimizer",
                 nav_stems: "Stems Pro",
+                nav_netguard: "NetGuard",
+                nav_rescue: "Rescue",
                 nav_pricing: "Editions",
-                nav_roadmap: "Coming Soon",
                 nav_custom: "Custom Builds",
                 nav_faq: "FAQ",
                 nav_cta: "Get IronLock",
@@ -2365,21 +2588,35 @@
                 stems_pack_desc: "Windows desktop application, user manual, EULA, and Terms of Use in a standalone package tied to your Hardware ID and Payhip Order ID.",
                 stems_card_desc: "100% offline AI stem separator & multitrack mixer for Windows. Zero cloud, one-time payment.",
 
-                roadmap_tag: "EXPANDING ECOSYSTEM",
-                roadmap_title: "Coming Soon to the IronLock Suite",
-                roadmap_desc: "Two new 100% offline, zero-telemetry Windows security tools currently in final development to complete the IronLock defense ecosystem.",
-                roadmap_badge_soon: "COMING SOON",
-                roadmap_standard_tag: "100% OFFLINE • ZERO TELEMETRY • PERPETUAL LICENSE",
-                netguard_subtitle: "Visual Firewall & 1-Click Air-Gap Mode",
-                netguard_f1: "Real-time connection & traffic monitor per process (ETW)",
-                netguard_f2: "1-click outbound internet blocking per application",
-                netguard_f3: "Native Windows Filtering Platform (WFP) telemetry blocker",
-                netguard_f4: "\"Total Air-Gap Mode\" kill-switch: cuts all network traffic instantly",
-                rescue_subtitle: "Forensic Data Recovery & Bit-by-Bit Disk Imaging",
-                rescue_f1: "High-performance C++ core (MFT & USN Journal analysis)",
-                rescue_f2: "100% offline Raw Recovery for deleted or formatted partitions",
-                rescue_f3: "Forensic bit-by-bit disk cloning to prevent further data loss",
-                rescue_f4: "Local TRIM damage telemetry for SSD health transparency",
+                netguard_badge: "AVAILABLE NOW · v1.0.0",
+                netguard_main_desc: "Take total control of every connection leaving your Windows PC. Monitor active traffic per app, block unwanted outbound access in a single click, and isolate your machine instantly with Total Air-Gap Mode—completely offline and subscription-free.",
+                netguard_f1: "✓ Real-time connection & traffic monitor per application",
+                netguard_f2: "✓ 1-click outbound internet blocking for any app",
+                netguard_f3: "✓ Built-in Windows telemetry shielding for stronger privacy",
+                netguard_f4: "✓ \"Total Air-Gap Mode\" kill-switch: cuts all network traffic instantly",
+                netguard_f5: "✓ 100% offline, zero telemetry & perpetual one-time license",
+                netguard_showcase_btn: "Acquire NetGuard ($15.00 USD)",
+                netguard_purchase_btn: "Acquire NetGuard License",
+                netguard_note: "* Instant Payhip download + manual HWID activation (usually 1–2 hours, max 12h).",
+                netguard_pack_title: "INCLUDED IN THE PACKAGE",
+                netguard_pack_desc: "Clean Windows 10/11 (64-bit) installer with background protection service and perpetual offline activation tied to your Hardware ID.",
+                netguard_card_desc: "Visual firewall & 1-click Air-Gap kill-switch for Windows. Zero telemetry, one-time payment.",
+
+                rescue_badge: "AVAILABLE NOW · v1.0.0",
+                rescue_main_desc: "Recover lost photos, documents, archives, and formatted drives privately on your Windows PC. Fast local scanning, zero recovery size limits, zero cloud uploads, and a one-time perpetual license you own forever.",
+                rescue_f1: "✓ Fast, heavy-duty scanning with smooth local indexing",
+                rescue_f2: "✓ Quick & Deep recovery for deleted files, formatted or missing partitions",
+                rescue_f3: "✓ Disk imaging support to safeguard drives during recovery",
+                rescue_f4: "✓ Built-in SSD protection toggle to help prevent permanent deletion",
+                rescue_f5: "✓ No GB caps, 100% offline & perpetual one-time license",
+                rescue_safety_note: "<strong>Good practice:</strong> Install IronLock Rescue and save recovered files on a different drive than the one you are scanning. Sectors already overwritten or cleared by SSD TRIM cannot be recovered.",
+                rescue_showcase_btn: "Acquire Rescue ($19.00 USD)",
+                rescue_purchase_btn: "Acquire Rescue License",
+                rescue_note: "* Instant Payhip download + manual HWID activation (usually 1–2 hours, max 12h).",
+                rescue_pack_title: "INCLUDED IN THE PACKAGE",
+                rescue_pack_desc: "Windows 10/11 (64-bit) installer, quick-start recovery guide, README, and perpetual offline activation tied to your Hardware ID.",
+                rescue_card_desc: "Private offline data recovery & disk imaging for Windows. No GB limits, one-time payment.",
+                rescue_req: "* Compatible with Windows 10 & 11 (64-bit). Admin privileges required.",
 
                 custom_tag: "BESPOKE ENGINEERING",
                 custom_title: "Missing Features?",
@@ -2575,6 +2812,28 @@
                     btnEs.classList.remove('is-active');
                 }
             }
+        }
+
+        const suiteDropdown = document.getElementById('suiteDropdown');
+        const suiteToggle = document.getElementById('suiteDropdownBtn');
+        if (suiteDropdown && suiteToggle) {
+            suiteToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = suiteDropdown.classList.toggle('is-open');
+                suiteToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+            document.addEventListener('click', (e) => {
+                if (!suiteDropdown.contains(e.target)) {
+                    suiteDropdown.classList.remove('is-open');
+                    suiteToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+            suiteDropdown.querySelectorAll('.nav-dropdown__menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    suiteDropdown.classList.remove('is-open');
+                    suiteToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
         }
 
         const customForm = document.getElementById('customQuoteForm');
